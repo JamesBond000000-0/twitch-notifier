@@ -10,7 +10,7 @@
     "strict": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "types": ["@cloudflare/workers-types"],
+    "types": ["@cloudflare/workers-types", "bun"],
     "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"]

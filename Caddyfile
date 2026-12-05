@@ -1,0 +1,3 @@
+{$DOMAIN} {
+    reverse_proxy twitch-notifier:3000
+}
