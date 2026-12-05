@@ -12,7 +12,10 @@
 		"db:create": "wrangler d1 migrations create",
 		"db:migrate": "wrangler d1 migrations apply twitch-notifier-db --remote",
 		"db:migrate:local": "wrangler d1 migrations apply twitch-notifier-db --local",
-		"db:studio": "drizzle-kit studio"
+		"db:studio": "drizzle-kit studio",
+		"start:vps": "bun run src/vps/server.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
 	},
 	"keywords": [
 		"telegram",
@@ -36,6 +39,7 @@
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "4.20260313.1",
+		"@types/bun": "^1.4.5",
 		"@types/node": "^22.10.6",
 		"drizzle-kit": "0.31.9",
 		"typescript": "^5.7.3",

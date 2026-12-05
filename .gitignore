@@ -12,3 +12,6 @@ wrangler.toml
 node_modules
 .wrangler
 .dev.vars
+
+# Local VPS database
+/data/

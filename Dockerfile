@@ -1,29 +1,13 @@
-FROM golang:alpine as builder
-
+FROM oven/bun:1.3.10
 WORKDIR /app
-
-RUN apk add --no-cache git curl wget upx make
-
-COPY go.mod go.sum /app/
-RUN go mod download
-
-COPY . .
-
-RUN make build
-
-FROM alpine:latest
-RUN apk add --no-cache make curl && \
-    curl -sSf https://atlasgo.sh | sh && \
-    rm -rf /var/cache/apk/*
-
-WORKDIR /app
-
-COPY --from=builder /app/build-out /app/
-COPY --from=builder /app/docker-entrypoint.sh /app/
-COPY --from=builder /app/Makefile /app/
-COPY --from=builder /app/locales /app/locales
-COPY --from=builder /app/ent/migrate /app/ent/migrate
-
-RUN chmod +x /app/docker-entrypoint.sh
-
-CMD ["sh", "/app/docker-entrypoint.sh"]
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --production
+COPY src ./src
+COPY locales ./locales
+COPY migrations ./migrations
+COPY tsconfig.json ./
+RUN mkdir -p /data && chown bun:bun /data
+USER bun
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 DATABASE_PATH=/data/notifier.sqlite
+EXPOSE 3000
+CMD ["bun", "run", "src/vps/server.ts"]

@@ -9,6 +9,7 @@ export interface Env {
 
   // Secrets
   TELEGRAM_TOKEN: string;
+  TELEGRAM_WEBHOOK_SECRET?: string;
   TWITCH_CLIENT_ID: string;
   TWITCH_CLIENT_SECRET: string;
   TELEGRAM_BOT_ADMINS: string; // comma-separated user IDs

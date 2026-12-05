@@ -1,0 +1,27 @@
+[Unit]
+Description=Twitch Notifier Telegram bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=twitch-notifier
+Group=twitch-notifier
+WorkingDirectory=/opt/twitch-notifier
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=DATABASE_PATH=/var/lib/twitch-notifier/notifier.sqlite
+EnvironmentFile=/etc/twitch-notifier.env
+ExecStart=/usr/local/bin/bun run src/vps/server.ts
+Restart=on-failure
+RestartSec=5
+StateDirectory=twitch-notifier
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

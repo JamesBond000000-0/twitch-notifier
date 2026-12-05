@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { Hono } from "hono";
 import { webhookCallback } from "grammy";
 import { drizzle } from "drizzle-orm/d1";
@@ -19,6 +20,14 @@ app.get("/", (c) => {
 // Telegram webhook endpoint
 app.post("/telegram-webhook", async (c) => {
 	const env = c.env;
+	if (env.TELEGRAM_WEBHOOK_SECRET) {
+		const supplied = c.req.header("X-Telegram-Bot-Api-Secret-Token") || "";
+		const expectedBytes = Buffer.from(env.TELEGRAM_WEBHOOK_SECRET);
+		const suppliedBytes = Buffer.from(supplied);
+		if (expectedBytes.length !== suppliedBytes.length || !timingSafeEqual(expectedBytes, suppliedBytes)) {
+			return c.text("Unauthorized", 401);
+		}
+	}
 
 	// Create database connection (serverless-agnostic)
 	const dbClient = drizzle(env.twitch_notifier_db);
